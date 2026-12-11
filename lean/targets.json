@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-020155-983A-BaeBeraTwoMUBShiftedWitness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$, let $\\mathcal M_2=(\\mathcal B_0,\\mathcal B_1)$ be any pair of mutually unbiased orthonormal bases of $\\mathbb C^d$, with $\\mathcal B_0$ the ordered computational basis. For every shift $s\\in\\{0,\\ldots,d-1\\}$, use the shifted witness $W^\\Gamma(\\mathcal M_2,s)$ defined below. Is its expectation nonnegative for every density matrix that is positive under partial transposition (PPT)? In other words, do all these choices satisfy $\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_2,s)\\rho\\bigr)\\ge 0$ for all PPT density matrices $\\rho$?",
+          "title": "Do all pairs of mutually unbiased bases fail to detect PPT entanglement with the shifted witness?",
+          "value": "An affirmative answer would give a universal limitation of detecting PPT entanglement with the shifted witness built from two mutually unbiased bases. A counterexample would identify a pair, a shift and a PPT entangled state that the witness detects."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，取 $\\mathbb C^d$ 中任意一对相互无偏的标准正交基 $\\mathcal M_2=(\\mathcal B_0,\\mathcal B_1)$，其中 $\\mathcal B_0$ 为按序排列的计算基。对每个移位 $s\\in\\{0,\\ldots,d-1\\}$，使用下文定义的移位见证算符 $W^\\Gamma(\\mathcal M_2,s)$。它在每个部分转置为半正定的密度矩阵（PPT 密度矩阵）上的期望值是否都非负？也就是说，上述任意选择对每个 PPT 密度矩阵 $\\rho$ 是否均有 $\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_2,s)\\rho\\bigr)\\ge 0$？",
+          "title": "任意两组相互无偏基构造的移位见证算符都无法检测 PPT 纠缠吗？",
+          "value": "肯定回答将给出两组相互无偏基构造的移位见证算符在检测 PPT 纠缠方面的普遍限制。反例将给出一对基、一个移位以及一个可被该见证算符检测的 PPT 纠缠态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joonwoo Bae",
+          "Anindita Bera",
+          "Dariusz Chruściński",
+          "Beatrix C. Hiesmayr",
+          "Daniel McNulty"
+        ],
+        "locator": "ArXiv version two, Section IX, the final paragraph of the conclusions, page eight.",
+        "path": "README.md",
+        "prior_credit": "The five authors pose the general question in Section IX. In Section VI, they prove decomposability for Fourier-connected pairs at every shift and report that the proof extends to Heisenberg–Weyl pairs in prime dimensions.",
+        "revision": "38989c9f924ed4a6390b2d134ce77d6746bb2c55",
+        "sha256": "fcc1b9734698595beab9f35dfd49d706930203aee495fe47dc36dc6c63c40913"
+      },
+      "state": "preparing",
+      "target_digest": "52134013e7b5689fe6bbca18b825c63179df1e472bda323213941a4ae99a9ebf"
+    }
+  }
 }
