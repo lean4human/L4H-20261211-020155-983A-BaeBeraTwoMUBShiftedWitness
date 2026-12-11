@@ -24,6 +24,30 @@
           "value": "肯定回答将给出两组相互无偏基构造的移位见证算符在检测 PPT 纠缠方面的普遍限制。反例将给出一对基、一个移位以及一个可被该见证算符检测的 PPT 纠缠态。"
         }
       },
+      "review": {
+        "boundary_cases": "The universal shift includes zero and the half-period shift in even dimension. In dimension one the shift is zero and the two projector terms cancel the twice-identity term, giving zero expectation.",
+        "correspondence": {
+          "conclusion": "The real trace of the witness times the input density matrix is nonnegative. Equation three supplies the separable bound, so a strictly negative value on a PPT state detects PPT entanglement.",
+          "correspondence": "The modulus square of a unitary entry is the computational-basis overlap. The finite-index diagonal singleton represents the shifted computational projector, and the Kronecker product with the entrywise conjugate represents the partially transposed second-basis term.",
+          "definitions": "The second basis is represented by the columns of a unitary matrix. The witness is the partial transpose of equation four for two bases, with the computational projector shifted on the second factor and the second basis projector conjugated on that factor.",
+          "hypotheses": "The dimension is positive, the second basis is orthonormal and unbiased to the fixed ordered computational basis, and the input matrix satisfies positivity, unit trace and positivity of its partial transpose.",
+          "reviewer": "site-review-i1oE24tLzmib1T0Ms1OzPsRmx_VM50JOD98QOrwuvSg",
+          "scope": "The statement covers the two-basis question in Section IX at all shifts and positive dimensions. Section VI has a proof for Fourier-connected pairs, with a reported extension to Heisenberg–Weyl pairs in prime dimensions.",
+          "source_statement": "Section IX of arXiv version two asks whether every pair of mutually unbiased bases is unable to detect bound entanglement. Sections I and II identify the PPT detection criterion and the witness used in the question."
+        },
+        "dependencies": "The target uses Mathlib notions of unitary matrices, finite modular indices, outer products, Kronecker products, positive semidefiniteness and trace. The witness and partial transpose are defined within the proposition.",
+        "domains": "A positive natural number indexes the two complex subsystems. The basis matrix uses two finite indices of that size and the witness and density matrix use two copies of their Cartesian product.",
+        "evidence": {
+          "audit_sha256": "d1dfcb93e1116de8fddf003fc2197c7d970179d1ff116e2520b553af5f16e12f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f817635cdc49ba423b2685a11ad43a4c2c6eac9c5b6be23ab4e9cdb81e427a6d"
+        },
+        "nonvacuity": "For each positive dimension the normalized discrete Fourier matrix gives a basis unbiased to the computational basis. The normalized bipartite identity has unit trace and is positive semidefinite before and after partial transpose.",
+        "preparer": "site-publication-38989c9f924ed4a6390b2d134ce77d6746bb2c55",
+        "reviewer": "site-review-i1oE24tLzmib1T0Ms1OzPsRmx_VM50JOD98QOrwuvSg",
+        "source_sha256": "fcc1b9734698595beab9f35dfd49d706930203aee495fe47dc36dc6c63c40913",
+        "target_digest": "52134013e7b5689fe6bbca18b825c63179df1e472bda323213941a4ae99a9ebf"
+      },
       "source": {
         "authors": [
           "Joonwoo Bae",
@@ -38,7 +62,7 @@
         "revision": "38989c9f924ed4a6390b2d134ce77d6746bb2c55",
         "sha256": "fcc1b9734698595beab9f35dfd49d706930203aee495fe47dc36dc6c63c40913"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "52134013e7b5689fe6bbca18b825c63179df1e472bda323213941a4ae99a9ebf"
     }
   }
