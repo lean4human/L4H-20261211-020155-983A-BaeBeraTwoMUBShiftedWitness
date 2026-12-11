@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Strict positivity excludes dimension zero and keeps the reciprocal dimension defined as intended. Dimension one remains within the universal statement.",
+      "clause": "dimension-and-bases",
+      "conclusion": "The remaining obligation applies to each second basis satisfying these two conditions and to every shift and PPT density matrix in that dimension.",
+      "definitions": "The rows of the second-basis matrix are indexed by the ordered computational basis, and its columns give the vectors of the second basis.",
+      "dependencies": "The matrix unitary group and complex norm give the algebraic presentation of the orthonormality and overlap conditions.",
+      "hypotheses": "Unitary membership supplies an orthonormal basis. The squared absolute value condition holds for every row and column and gives precisely the overlap in Section I.",
+      "nonvacuity": "The normalized Fourier matrix has orthonormal columns and every entry has squared modulus equal to the reciprocal of the dimension.",
+      "quantifiers": "The first quantifier ranges over all natural dimensions subject to strict positivity. The unitary matrix then ranges over every possible second basis in that dimension.",
+      "scope_and_credit": "Section I defines mutual unbiasedness, Section II fixes the canonical first basis, and the five authors ask about every pair in Section IX.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes zero and, in even dimension, the half-period shift. In dimension one it includes the single residue zero.",
+      "clause": "modular-shifts",
+      "conclusion": "For the chosen residue the witness uses the computational projector for the correspondingly shifted index on the second subsystem.",
+      "definitions": "The elements of the finite index type have representatives from zero through one less than the dimension. Addition in that type is modular.",
+      "dependencies": "Mathlib finite indices supply both the representatives and their modular addition used by the witness definition.",
+      "hypotheses": "The preceding dimension and basis conditions still apply. The shift requires only membership in the finite index type.",
+      "nonvacuity": "Every positive dimension has a zero residue. The other residues are available throughout the full finite indexing range.",
+      "quantifiers": "The shift ranges independently over every residue modulo the positive dimension after the choice of the two bases.",
+      "scope_and_credit": "The shift convention comes from Section II. Section VI treats all shifts for Fourier-connected pairs, consistent with the full shift domain here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero shift the singleton refers to equal coordinates. At every other shift it uses modular addition, including wraparound at the last index.",
+      "clause": "shifted-witness",
+      "conclusion": "The coefficient is the dimension plus one divided by the dimension. Subtracting the two projector sums gives the partial transpose of equation four for two bases.",
+      "definitions": "The outer product with the starred column gives the rank-one projector. The singleton places a unit at the matching shifted product-basis entry and the Kronecker product uses the conjugated projector on its second factor.",
+      "dependencies": "The formula uses Mathlib matrix identity, outer product, diagonal singleton, entrywise star and Kronecker product as well as finite sums.",
+      "hypotheses": "The chosen unitary has unbiased columns. The same positive dimension and chosen shift determine all indices in the local matrix definition.",
+      "nonvacuity": "Both sums contain exactly one summand per local basis index in each positive dimension and define a square bipartite matrix.",
+      "quantifiers": "The projector sums range over all computational indices and all columns of the second basis, once each, in the chosen dimension.",
+      "scope_and_credit": "The witness comes from the five authors’ formulas in Section II. Equation thirty-three gives this same expression for their Fourier choice of the second basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Semidefiniteness permits zero eigenvalues for either matrix. The trace condition excludes the zero density matrix.",
+      "clause": "ppt-density",
+      "conclusion": "The final trace inequality is required of every matrix meeting all three conditions, including PPT separable states.",
+      "definitions": "The partial transpose keeps the first coordinates of the row and column and exchanges their second coordinates. The trace is the bipartite matrix trace.",
+      "dependencies": "The target uses Mathlib matrix positivity and trace and implements the subsystem transpose by swapping the second coordinates explicitly.",
+      "hypotheses": "Positive semidefiniteness and unit trace give a density matrix. Positive semidefiniteness of its partial transpose supplies the PPT condition.",
+      "nonvacuity": "The identity divided by the bipartite dimension is a positive semidefinite matrix of trace one and is fixed by partial transpose.",
+      "quantifiers": "The matrix variable ranges over all square complex matrices on the bipartite product index. Each positivity and trace condition is applied to this same matrix.",
+      "scope_and_credit": "Sections I and II give the PPT detection setting. The explicit matrix-entry convention follows the paper’s second-factor partial transpose.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vanishing expectation satisfies the inequality, including the dimension-one case where the two-basis witness is zero.",
+      "clause": "nonnegative-trace",
+      "conclusion": "The lower bound is zero, with equality allowed. A strictly negative expectation at any admissible choice would disprove this universal statement and certify PPT entanglement by equation three.",
+      "definitions": "Matrix multiplication followed by trace yields the expectation. Its real part is used for the comparison, in agreement with the real trace of the product of the Hermitian witness and density matrix.",
+      "dependencies": "Mathlib provides complex real part and matrix trace and multiplication. The separable-state inequality in equation three explains the detection interpretation.",
+      "hypotheses": "The comparison is made once the fixed pair is unbiased and the input matrix satisfies both positivity conditions and unit trace.",
+      "nonvacuity": "The domain contains the Fourier pair and the normalized identity at every positive dimension, so the inequality has actual instances.",
+      "quantifiers": "The inequality lies inside the dimension, basis, shift and density quantifiers and hence applies simultaneously to every admissible choice.",
+      "scope_and_credit": "The affirmative direction formalizes the five authors’ independent two-basis question in Section IX. The recorded dimension-eight counterexample to Conjecture 1 uses four bases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f817635cdc49ba423b2685a11ad43a4c2c6eac9c5b6be23ab4e9cdb81e427a6d",
+  "repository": "lean4human/L4H-20261211-020155-983A-BaeBeraTwoMUBShiftedWitness",
+  "reviewer_operation": "site-review-i1oE24tLzmib1T0Ms1OzPsRmx_VM50JOD98QOrwuvSg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses account for the complete two-basis question in the closing paragraph of Section IX and the notation and detection criterion in Sections I and II. The frozen statement and assumptions quantify every positive dimension, unbiased orthonormal second basis, modular shift and PPT density matrix. The witness coefficients, both projector sums and the second-factor transpose agree with equation four at two bases and its partial transpose. The nonnegative trace comparison gives exactly the affirmative answer. The final separable-bound sentence in the frozen assumptions explains detection using equation three and adds no hypothesis.",
+  "source_digest": "fcc1b9734698595beab9f35dfd49d706930203aee495fe47dc36dc6c63c40913",
+  "target_id": "proposition"
+}
