@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$, let $\\mathcal M_2=(\\mathcal B_0,\\mathcal B_1)$ be any pair of mutually unbiased orthonormal bases of $\\mathbb C^d$, with $\\mathcal B_0$ the ordered computational basis.",
+      "id": "dimension-and-bases",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d →\n    ∀ U : Matrix (Fin d) (Fin d) ℂ,\n      U ∈ Matrix.unitaryGroup (Fin d) ℂ →\n      (∀ x i, ‖U x i‖ ^ 2 = 1 / (d : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every shift $s\\in\\{0,\\ldots,d-1\\}$, use the shifted witness $W^\\Gamma(\\mathcal M_2,s)$ defined below.",
+      "id": "modular-shifts",
+      "lean_fragment": "      ∀ s : Fin d,\n        let P : Fin d → Matrix (Fin d) (Fin d) ℂ :=\n          fun i => Matrix.vecMulVec (fun x => U x i) (star (fun x => U x i))\n        let witness : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n          (((d : ℂ) + 1) / (d : ℂ)) • 1 -\n            (∑ l : Fin d, Matrix.single (l, l + s) (l, l + s) (1 : ℂ)) -\n            (∑ i : Fin d, Matrix.kronecker (P i) ((P i).map (star : ℂ → ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathcal B_0=(e_\\ell)_{\\ell=0}^{d-1}$ and $\\mathcal B_1=(u_i)_{i=0}^{d-1}$. Mutual unbiasedness means $|\\langle e_\\ell,u_i\\rangle|^2=1/d$ for every $\\ell,i$. Write $E_\\ell=e_\\ell e_\\ell^\\dagger$ and $P_i=u_i u_i^\\dagger$ for the rank-one projectors. The index $\\ell+s$ is taken modulo $d$ and the bar denotes entrywise conjugation in the computational basis. The partial transpose of equation four of the paper is\n\n$$\nW^\\Gamma(\\mathcal M_2,s)\n=\\frac{d+1}{d}I_{d^2}\n-\\sum_{\\ell=0}^{d-1} E_\\ell\\otimes E_{\\ell+s}\n-\\sum_{i=0}^{d-1} P_i\\otimes\\overline{P_i}.\n$$",
+      "id": "shifted-witness",
+      "lean_fragment": "        let P : Fin d → Matrix (Fin d) (Fin d) ℂ :=\n          fun i => Matrix.vecMulVec (fun x => U x i) (star (fun x => U x i))\n        let witness : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n          (((d : ℂ) + 1) / (d : ℂ)) • 1 -\n            (∑ l : Fin d, Matrix.single (l, l + s) (l, l + s) (1 : ℂ)) -\n            (∑ i : Fin d, Matrix.kronecker (P i) ((P i).map (star : ℂ → ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A PPT density matrix satisfies $\\rho\\succeq 0$, $\\operatorname{Tr}(\\rho)=1$, and $\\rho^\\Gamma\\succeq 0$. Partial transposition acts on the second subsystem, so $(\\rho^\\Gamma)_{(x,y),(k,l)}=\\rho_{(x,l),(k,y)}$.",
+      "id": "ppt-density",
+      "lean_fragment": "        ∀ ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n          let ρGamma : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n            fun (x, y) (k, l) => ρ (x, l) (k, y)\n          ρ.PosSemidef → ρ.trace = 1 → ρGamma.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is its expectation nonnegative for every density matrix that is positive under partial transposition (PPT)? In other words, do all these choices satisfy $\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_2,s)\\rho\\bigr)\\ge 0$ for all PPT density matrices $\\rho$?",
+      "id": "nonnegative-trace",
+      "lean_fragment": "          ρ.PosSemidef → ρ.trace = 1 → ρGamma.PosSemidef →\n            0 ≤ (Matrix.trace (witness * ρ)).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-38989c9f924ed4a6390b2d134ce77d6746bb2c55",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the authors’ question as nonnegativity of the real trace expectation for every positive dimension, admissible basis pair, modular shift and density matrix with positive partial transpose.",
+      "credit": "Joonwoo Bae, Anindita Bera, Dariusz Chruściński, Beatrix C. Hiesmayr and Daniel McNulty pose the question in Section Nine of the second arXiv version. In Section Six they prove decomposability for Fourier-connected pairs at every shift and report the extension to Heisenberg–Weyl pairs in prime dimensions.",
+      "motivation": "Can the shifted witness built from two mutually unbiased orthonormal bases ever detect entanglement in a density matrix with positive partial transpose? The answer determines whether this witness can certify such entanglement using two basis measurements.",
+      "statement": "For every positive integer $d$, let $\\mathcal M_2=(\\mathcal B_0,\\mathcal B_1)$ be any pair of mutually unbiased orthonormal bases of $\\mathbb C^d$, with $\\mathcal B_0$ the ordered computational basis. For every shift $s\\in\\{0,\\ldots,d-1\\}$, use the shifted witness $W^\\Gamma(\\mathcal M_2,s)$ defined below. Is its expectation nonnegative for every density matrix that is positive under partial transposition (PPT)? In other words, do all these choices satisfy $\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_2,s)\\rho\\bigr)\\ge 0$ for all PPT density matrices $\\rho$?",
+      "title": "Do all pairs of mutually unbiased bases fail to detect PPT entanglement with the shifted witness?"
+    },
+    "zh": {
+      "contribution": "Lean 将原作者的提问表述为全称命题，要求任意正维数、符合条件的基对、任意模移位与任意部分转置为半正定的密度矩阵都给出非负的实部迹期望。",
+      "credit": "Joonwoo Bae、Anindita Bera、Dariusz Chruściński、Beatrix C. Hiesmayr 和 Daniel McNulty 在 arXiv 第二版第九节提出此问。他们在第六节证明 Fourier 基对在每个移位下的见证算符都可分解，并指出论证可推广到素数维的 Heisenberg–Weyl 基对。",
+      "motivation": "只用两组相互无偏的正交归一基构造移位见证算符，能否检测出部分转置为半正定的密度矩阵中的纠缠？这一问题决定了该见证算符能否仅凭两组基测量认证此类纠缠。",
+      "statement": "对每个正整数 $d$，取 $\\mathbb C^d$ 中任意一对相互无偏的标准正交基 $\\mathcal M_2=(\\mathcal B_0,\\mathcal B_1)$，其中 $\\mathcal B_0$ 为按序排列的计算基。对每个移位 $s\\in\\{0,\\ldots,d-1\\}$，使用下文定义的移位见证算符 $W^\\Gamma(\\mathcal M_2,s)$。它在每个部分转置为半正定的密度矩阵（PPT 密度矩阵）上的期望值是否都非负？也就是说，上述任意选择对每个 PPT 密度矩阵 $\\rho$ 是否均有 $\\operatorname{Re}\\operatorname{Tr}\\bigl(W^\\Gamma(\\mathcal M_2,s)\\rho\\bigr)\\ge 0$？",
+      "title": "任意两组相互无偏基构造的移位见证算符都无法检测 PPT 纠缠吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-020155-983A-BaeBeraTwoMUBShiftedWitness",
+  "review_scope": {
+    "boundary_cases": "The universal shift includes zero and the half-period shift in even dimension. In dimension one the shift is zero and the two projector terms cancel the twice-identity term, giving zero expectation.",
+    "correspondence": {
+      "conclusion": "The real trace of the witness times the input density matrix is nonnegative. Equation three supplies the separable bound, so a strictly negative value on a PPT state detects PPT entanglement.",
+      "correspondence": "The modulus square of a unitary entry is the computational-basis overlap. The finite-index diagonal singleton represents the shifted computational projector, and the Kronecker product with the entrywise conjugate represents the partially transposed second-basis term.",
+      "definitions": "The second basis is represented by the columns of a unitary matrix. The witness is the partial transpose of equation four for two bases, with the computational projector shifted on the second factor and the second basis projector conjugated on that factor.",
+      "hypotheses": "The dimension is positive, the second basis is orthonormal and unbiased to the fixed ordered computational basis, and the input matrix satisfies positivity, unit trace and positivity of its partial transpose.",
+      "reviewer": "site-review-i1oE24tLzmib1T0Ms1OzPsRmx_VM50JOD98QOrwuvSg",
+      "scope": "The statement covers the two-basis question in Section IX at all shifts and positive dimensions. Section VI has a proof for Fourier-connected pairs, with a reported extension to Heisenberg–Weyl pairs in prime dimensions.",
+      "source_statement": "Section IX of arXiv version two asks whether every pair of mutually unbiased bases is unable to detect bound entanglement. Sections I and II identify the PPT detection criterion and the witness used in the question."
+    },
+    "dependencies": "The target uses Mathlib notions of unitary matrices, finite modular indices, outer products, Kronecker products, positive semidefiniteness and trace. The witness and partial transpose are defined within the proposition.",
+    "domains": "A positive natural number indexes the two complex subsystems. The basis matrix uses two finite indices of that size and the witness and density matrix use two copies of their Cartesian product.",
+    "nonvacuity": "For each positive dimension the normalized discrete Fourier matrix gives a basis unbiased to the computational basis. The normalized bipartite identity has unit trace and is positive semidefinite before and after partial transpose.",
+    "preparer": "site-publication-38989c9f924ed4a6390b2d134ce77d6746bb2c55",
+    "reviewer": "site-review-i1oE24tLzmib1T0Ms1OzPsRmx_VM50JOD98QOrwuvSg",
+    "source_sha256": "fcc1b9734698595beab9f35dfd49d706930203aee495fe47dc36dc6c63c40913",
+    "target_digest": "52134013e7b5689fe6bbca18b825c63179df1e472bda323213941a4ae99a9ebf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joonwoo Bae",
+      "Anindita Bera",
+      "Dariusz Chruściński",
+      "Beatrix C. Hiesmayr",
+      "Daniel McNulty"
+    ],
+    "locator": "ArXiv version two, Section IX, the final paragraph of the conclusions, page eight.",
+    "path": "README.md",
+    "prior_credit": "The five authors pose the general question in Section IX. In Section VI, they prove decomposability for Fourier-connected pairs at every shift and report that the proof extends to Heisenberg–Weyl pairs in prime dimensions.",
+    "revision": "38989c9f924ed4a6390b2d134ce77d6746bb2c55",
+    "sha256": "fcc1b9734698595beab9f35dfd49d706930203aee495fe47dc36dc6c63c40913"
+  },
+  "source_digest": "fcc1b9734698595beab9f35dfd49d706930203aee495fe47dc36dc6c63c40913",
+  "sources": {
+    "README.md": {
+      "sha256": "fcc1b9734698595beab9f35dfd49d706930203aee495fe47dc36dc6c63c40913"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    ∀ U : Matrix (Fin d) (Fin d) ℂ,\n      U ∈ Matrix.unitaryGroup (Fin d) ℂ →\n      (∀ x i, ‖U x i‖ ^ 2 = 1 / (d : ℝ)) →\n      ∀ s : Fin d,\n        let P : Fin d → Matrix (Fin d) (Fin d) ℂ :=\n          fun i => Matrix.vecMulVec (fun x => U x i) (star (fun x => U x i))\n        let witness : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n          (((d : ℂ) + 1) / (d : ℂ)) • 1 -\n            (∑ l : Fin d, Matrix.single (l, l + s) (l, l + s) (1 : ℂ)) -\n            (∑ i : Fin d, Matrix.kronecker (P i) ((P i).map (star : ℂ → ℂ)))\n        ∀ ρ : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ,\n          let ρGamma : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=\n            fun (x, y) (k, l) => ρ (x, l) (k, y)\n          ρ.PosSemidef → ρ.trace = 1 → ρGamma.PosSemidef →\n            0 ≤ (Matrix.trace (witness * ρ)).re\n",
+    "state": "preparing",
+    "target_digest": "52134013e7b5689fe6bbca18b825c63179df1e472bda323213941a4ae99a9ebf"
+  },
+  "target_id": "proposition"
+}
